@@ -135,7 +135,8 @@ copied only if the function returns non-nil.")
 				(unless (or (string-match "^#" file-name)
 										(get-text-property 0 'changed file-name)
 										(and org-11ty-copy-file-test-function ; include only if the function returns non-nil
-												 (funcall org-11ty-copy-file-test-function file-name))
+												 ;; This is in an unless, so we flip the value
+												 (null (funcall org-11ty-copy-file-test-function file-name)))
 										(and (org-url-p file-name)
 												 (not (string-match "^file:" file-name)))
 										(string= file-name ""))
